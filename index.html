@@ -10,7 +10,6 @@
     
     <style>
         :root {
-            var(--primary-blue): #0F4C81;
             --primary-blue: #0F4C81;
             --primary-gold: #F4B400;
             --deep-blue: #0A365D;
@@ -19,7 +18,7 @@
             --text-dark: #333333;
             
             --soft-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-bg: rgba(255, 255, 255, 0.85);
             --glass-border: rgba(255, 255, 255, 0.5);
             --transition: all 0.3s ease-in-out;
         }
@@ -35,7 +34,7 @@
 
         .text-blue { color: var(--primary-blue); font-weight: 700; }
         .text-gold { color: var(--primary-gold); font-weight: 700; }
-        .text-link { color: var(--primary-blue); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 15px; }
+        .text-link { color: var(--primary-blue); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 15px; cursor: pointer; }
         .text-link:hover { text-decoration: underline; }
 
         /* Navbar & Inputs */
@@ -44,12 +43,12 @@
         .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; transition: var(--transition); }
         .nav-links a:hover { color: var(--primary-blue); }
         
-        .input-style { padding: 10px 20px; border-radius: 50px; border: 1px solid #ddd; outline: none; transition: var(--transition); width: 100%; }
+        .input-style { padding: 12px 20px; border-radius: 50px; border: 1px solid #ddd; outline: none; transition: var(--transition); width: 100%; font-size: 0.95rem; }
         .input-style:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.2); }
         .search-bar input { width: 300px; }
 
         /* Buttons */
-        .btn-primary { background: linear-gradient(135deg, var(--primary-blue), var(--royal-blue)); color: white; padding: 10px 24px; border-radius: 50px; border: none; cursor: pointer; font-weight: 600; transition: var(--transition); text-align: center; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary-blue), var(--royal-blue)); color: white; padding: 12px 24px; border-radius: 50px; border: none; cursor: pointer; font-weight: 600; transition: var(--transition); text-align: center; }
         .btn-primary:hover { background: linear-gradient(135deg, var(--deep-blue), var(--primary-blue)); box-shadow: 0 5px 15px rgba(15, 76, 129, 0.3); }
         .btn-outline-gold { background: transparent; color: var(--primary-gold); border: 2px solid var(--primary-gold); padding: 10px 24px; border-radius: 50px; font-weight: 600; text-decoration: none; transition: var(--transition); cursor: pointer; }
         .btn-outline-gold:hover { background: var(--primary-gold); color: white; }
@@ -65,10 +64,9 @@
         .categories-section { padding: 60px 20px; }
         .section-title { text-align: center; color: var(--primary-blue); margin-bottom: 40px; font-size: 2rem; }
         .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .card-icon { font-size: 2.5rem; margin-bottom: 15px; }
 
-        /* Auth Modal */
-        #authContainer { display: none; max-width: 400px; margin: 30px auto; }
+        /* Auth Container Sticky Center */
+        #authContainer { display: none; max-width: 420px; margin: 30px auto; position: relative; z-index: 100; }
         
         @media (max-width: 768px) {
             .navbar { flex-direction: column; gap: 15px; padding: 15px; position: static; }
@@ -96,17 +94,19 @@
 
     <section class="disclaimer-banner">
         <div class="container">
-            <strong>⚠️ PENTING:</strong> Seluruh layanan pada SANG21 EDUSTORE bersifat <b>OPSIONAL</b> dan <b>TIDAK WAJIB</b>. Orang tua tetap memiliki kebebasan untuk memperoleh kebutuhan sekolah dari penyedia mana pun sepanjang memenuhi spesifikasi sekolah.
+            <strong>⚠️ PENTING:</strong> Seluruh layanan pada SANG21 EDUSTORE bersifat <b>OPSIONAL</b> dan <b>TIDAK WAJIB</b>. Orang tua tetap bebas memperoleh kebutuhan sekolah dari mana pun sepanjang memenuhi spesifikasi.
         </div>
     </section>
 
     <div id="authContainer" class="glass-card container">
         <h3 class="text-blue" id="authTitle" style="text-align: center; margin-bottom: 20px;">Masuk ke Sistem</h3>
-        <input type="email" id="emailInput" class="input-style" placeholder="Email Orang Tua" style="margin-bottom: 15px;">
-        <input type="password" id="passwordInput" class="input-style" placeholder="Password" style="margin-bottom: 20px;">
+        <input type="email" id="emailInput" class="input-style" placeholder="Email Orang Tua" style="margin-bottom: 15px; border-radius: 8px;">
+        <input type="password" id="passwordInput" class="input-style" placeholder="Password (Min. 6 Karakter)" style="margin-bottom: 20px; border-radius: 8px;">
         <button id="submitAuthBtn" class="btn-primary" style="width: 100%;">Masuk</button>
+        
         <p style="margin-top: 15px; text-align: center; font-size: 0.9rem;">
-            Belum punya akun? <a href="#" id="toggleAuthMode" class="text-link" style="margin-top: 0;">Daftar di sini</a>
+            <span id="authHelpText">Belum punya akun?</span> 
+            <a href="#" id="toggleAuthMode" class="text-link" style="margin-top: 0;">Daftar di sini</a>
         </p>
     </div>
 
@@ -131,7 +131,7 @@
         <div id="catalogGrid" class="grid-cards">
             <div style="text-align: center; width: 100%; grid-column: 1 / -1; padding: 50px;">
                 <h3 class="text-blue">Menunggu Koneksi Database...</h3>
-                <p>Silakan masukkan Supabase URL dan Key di dalam kode untuk memuat produk.</p>
+                <p>Pastikan URL dan Anon Key Supabase Anda sudah dimasukkan dengan benar di dalam kode.</p>
             </div>
         </div>
     </section>
@@ -140,29 +140,32 @@
     
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            console.log("🚀 SANG21 EDUSTORE Ready!");
+            console.log("🚀 SANG21 EDUSTORE Engine Powered On!");
 
             // ==========================================
-            // 1. KONFIGURASI SUPABASE (GANTI INI!)
+            // ⚠️ MASUKKAN KODE KONEKSI SUPABASE KAMU DI SINI
             // ==========================================
-            const supabaseUrl = 'https://wylkasidfbfhowozcuce.supabase.co'; // Ganti dengan URL Supabase kamu
-            const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5bGthc2lkZmJmaG93b3pjdWNlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk1OTc2ODAsImV4cCI6MjA5NTE3MzY4MH0.JGkdTtl3Nh1LcDeR_dzC1lMiA_IslkQQ3QJFtu3u07A'; // Ganti dengan Anon Key Supabase kamu
-            
+            const supabaseUrl = 'https://wylkasidfbfhowozcuce.supabase.co'; // <--- Sudah saya bantu isi sesuai fotomu!
+            const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5bGthc2lkZmJmaG93b3pjdWNlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk1OTc2ODAsImV4cCI6MjA5NTE3MzY4MH0.JGkdTtl3Nh1LcDeR_dzC1lMiA_IslkQQ3QJFtu3u07A'; // <--- GANTI INI DENGAN ANON KEY KAMU
+
             let supabase;
-            if(supabaseUrl !== 'https://PROYEK_ANDA.supabase.co') {
+            if(supabaseKey !== 'MASUKKAN_ANON_PUBLIC_KEY_KAMU_DI_SINI') {
                 supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
-                console.log("✅ Supabase Connected!");
-                checkSession(); // Cek user login saat web dibuka
-                loadCatalogData(); // Tarik data katalog
+                console.log("✅ Berhasil terhubung ke Supabase!");
+                checkSession(); 
+                loadCatalogData(); 
+            } else {
+                alert("Perhatian: Tolong masukkan 'anon public key' Supabase Anda di dalam kode script terlebih dahulu!");
             }
 
             // ==========================================
-            // 2. LOGIC AUTENTIKASI (LOGIN/REGISTER)
+            // LOGIC UTK TOMBOL LOGIN / DAFTAR
             // ==========================================
             const authContainer = document.getElementById('authContainer');
             const loginBtn = document.getElementById('loginBtn');
             const submitAuthBtn = document.getElementById('submitAuthBtn');
             const toggleAuthMode = document.getElementById('toggleAuthMode');
+            const authHelpText = document.getElementById('authHelpText');
             const emailInput = document.getElementById('emailInput');
             const passwordInput = document.getElementById('passwordInput');
             const authTitle = document.getElementById('authTitle');
@@ -172,40 +175,65 @@
 
             let isLoginMode = true;
 
-            // Buka/Tutup Modal Login
+            // Buka & Tutup Modal Auth
             loginBtn.addEventListener('click', () => {
                 authContainer.style.display = authContainer.style.display === 'none' ? 'block' : 'none';
-                // Scroll ke area login
                 if(authContainer.style.display === 'block') authContainer.scrollIntoView({behavior: 'smooth'});
             });
 
-            // Ganti mode Login ke Register
+            // Perbaikan Switcher Login <-> Register yang eror kemarin
             toggleAuthMode.addEventListener('click', (e) => {
                 e.preventDefault();
                 isLoginMode = !isLoginMode;
-                authTitle.innerText = isLoginMode ? "Masuk ke Sistem" : "Daftar Akun Baru";
-                submitAuthBtn.innerText = isLoginMode ? "Masuk" : "Daftar";
-                toggleAuthMode.innerText = isLoginMode ? "Daftar di sini" : "Masuk di sini";
+                
+                if(isLoginMode) {
+                    authTitle.innerText = "Masuk ke Sistem";
+                    submitAuthBtn.innerText = "Masuk";
+                    authHelpText.innerText = "Belum punya akun?";
+                    toggleAuthMode.innerText = "Daftar di sini";
+                } else {
+                    authTitle.innerText = "Daftar Akun Baru";
+                    submitAuthBtn.innerText = "Daftar";
+                    authHelpText.innerText = "Sudah punya akun?";
+                    toggleAuthMode.innerText = "Masuk di sini";
+                }
             });
 
-            // Eksekusi Login / Register
+            // Eksekusi Pendaftaran / Login ke Server Supabase
             submitAuthBtn.addEventListener('click', async () => {
-                if(!supabase) return alert("Supabase belum dikonfigurasi di dalam kode!");
+                if(!supabase) return alert("Koneksi gagal: Silakan isi API Key Supabase Anda dengan benar.");
                 
-                const email = emailInput.value;
+                const email = emailInput.value.trim();
                 const password = passwordInput.value;
 
-                if (!email || !password) return alert("Email dan Password wajib diisi!");
-                submitAuthBtn.innerText = "Memproses...";
+                if (!email || !password) return alert("Email dan Pasword tidak boleh kosong!");
+                if (password.length < 6) return alert("Keamanan Supabase: Pasword minimal harus 6 karakter!");
+                
+                submitAuthBtn.innerText = "Sedang Memproses...";
 
                 if (isLoginMode) {
-                    const { error } = await supabase.auth.signInWithPassword({ email, password });
-                    if (error) alert("Gagal Masuk: " + error.message);
-                    else checkSession();
+                    // Eksekusi LOGIN
+                    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+                    if (error) {
+                        alert("Gagal Masuk: " + error.message);
+                    } else {
+                        alert("Selamat! Anda berhasil masuk.");
+                        checkSession();
+                    }
                 } else {
-                    const { error } = await supabase.auth.signUp({ email, password });
-                    if (error) alert("Gagal Daftar: " + error.message);
-                    else alert("Pendaftaran berhasil! Silakan masuk.");
+                    // Eksekusi DAFTAR AKUN
+                    const { data, error } = await supabase.auth.signUp({ email, password });
+                    if (error) {
+                        alert("Gagal Mendaftar: " + error.message);
+                    } else {
+                        alert("Pendaftaran Berhasil! Silakan klik 'Masuk di sini' lalu gunakan akun Anda.");
+                        // Otomatis balikkan ke mode login demi kemudahan user
+                        isLoginMode = true;
+                        authTitle.innerText = "Masuk ke Sistem";
+                        submitAuthBtn.innerText = "Masuk";
+                        authHelpText.innerText = "Belum punya akun?";
+                        toggleAuthMode.innerText = "Daftar di sini";
+                    }
                 }
                 submitAuthBtn.innerText = isLoginMode ? "Masuk" : "Daftar";
             });
@@ -213,10 +241,11 @@
             // Eksekusi Logout
             logoutBtn.addEventListener('click', async () => {
                 await supabase.auth.signOut();
+                alert("Anda telah keluar dari sistem.");
                 checkSession();
             });
 
-            // Cek Sesi User
+            // Cek Status Login Sesi User
             async function checkSession() {
                 if(!supabase) return;
                 const { data: { session } } = await supabase.auth.getSession();
@@ -226,20 +255,19 @@
                     userInfo.style.display = 'block';
                     userEmail.innerText = session.user.email;
                 } else {
-                    loginBtn.style.display = 'inline-block';
+                    loginBtn.style.display = 'none';
                     userInfo.style.display = 'none';
+                    loginBtn.style.display = 'inline-block';
                 }
             }
 
             // ==========================================
-            // 3. LOGIC KATALOG DIGITAL (Tarik Data DB)
+            // LOAD DATA KATALOG DARI DATABASE
             // ==========================================
             const catalogGrid = document.getElementById('catalogGrid');
 
             async function loadCatalogData() {
                 if(!supabase) return;
-                
-                catalogGrid.innerHTML = `<p style="text-align:center; width:100%; grid-column: 1/-1;">Memuat data kebutuhan sekolah...</p>`;
                 
                 const { data: products, error } = await supabase
                     .from('products')
@@ -247,44 +275,32 @@
                     .order('created_at', { ascending: false });
 
                 if (error) {
-                    catalogGrid.innerHTML = `<p style="color:red; text-align:center; width:100%; grid-column: 1/-1;">Gagal memuat database. Pastikan tabel 'products' sudah dibuat.</p>`;
+                    catalogGrid.innerHTML = `<p style="color:red; text-align:center; width:100%; grid-column: 1/-1;">Gagal memuat database. Error: ${error.message}</p>`;
                     return;
                 }
 
                 if (products.length === 0) {
-                    catalogGrid.innerHTML = `<p style="text-align:center; width:100%; grid-column: 1/-1;">Belum ada data kebutuhan sekolah saat ini.</p>`;
+                    catalogGrid.innerHTML = `<p style="text-align:center; width:100%; grid-column: 1/-1;">Belum ada data katalog dari sekolah.</p>`;
                     return;
                 }
 
-                catalogGrid.innerHTML = ''; // Bersihkan loading
+                catalogGrid.innerHTML = ''; // bersihkan teks loading
                 
                 products.forEach(product => {
                     const cardHTML = `
                         <div class="card glass-card">
-                            <div class="card-icon">🏷️</div>
+                            <div class="card-icon">👕</div>
                             <h3 class="text-blue">${product.name}</h3>
-                            <p>${product.description || 'Tidak ada deskripsi'}</p>
-                            <div style="margin-top: 15px; font-size: 0.9rem; background: rgba(255,255,255,0.6); padding: 10px; border-radius: 8px;">
-                                <strong>Harga Estimasi:</strong> Rp ${product.price ? product.price.toLocaleString('id-ID') : '-'}
+                            <p>${product.description || 'Spesifikasi standar sekolah'}</p>
+                            <div style="margin-top: 15px; font-size: 0.9rem; background: rgba(255,255,255,0.7); padding: 10px; border-radius: 8px;">
+                                <strong>Estimasi Toko Luar:</strong> Rp ${product.price ? product.price.toLocaleString('id-ID') : '-'}
                             </div>
-                            <a href="#" class="text-link" onclick="alert('Buka detail spesifikasi produk')">Lihat Spesifikasi &rarr;</a>
+                            <a href="#" class="text-link" onclick="alert('Spesifikasi resmi: ${product.name}. Orang tua bebas membeli di mana saja dengan standar ini.')">Lihat Aturan Ukuran &rarr;</a>
                         </div>
                     `;
                     catalogGrid.innerHTML += cardHTML;
                 });
             }
-
-            // ==========================================
-            // 4. SMART SEARCH (Pencarian Dummy)
-            // ==========================================
-            const searchInput = document.getElementById('searchInput');
-            let timeout = null;
-            searchInput.addEventListener('input', (e) => {
-                clearTimeout(timeout);
-                timeout = setTimeout(() => {
-                    console.log(`Mencari: ${e.target.value}... (Fitur query ke DB bisa ditambahkan di sini)`);
-                }, 500);
-            });
         });
     </script>
 </body>
